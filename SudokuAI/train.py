@@ -9,7 +9,7 @@ torch.set_num_threads(4)
 
 # Training settings
 batch_size = 128
-iterations = 1000
+iterations = 10000
 evaluation_interval = 100
 entropy_coefficient = 0.1
 learning_rate = 0.001
