@@ -14,7 +14,7 @@ training_puzzle_count = 10000
 test_puzzle_count = 500
 evaluation_interval = 100
 learning_rate = 0.001
-target_accuracy = 0.95
+target_accuracy = 0.999
 
 torch.set_num_threads(8)
 
@@ -82,6 +82,10 @@ def evaluate():
 
 # Training loop
 iteration = 0
+cell_accuracy, accuracy = evaluate()
+
+print(f"Starting accuracy: {cell_accuracy:.1%} | "
+      f"Completed: {accuracy:.1%}")
 
 try:
     while True:
@@ -119,7 +123,11 @@ try:
                 f"Completed: {accuracy:.1%}"
             )
 
-            torch.save(model.state_dict(), "model.pth")
+            torch.save({
+                "model": model.state_dict(),
+                "optimizer": optimizer.state_dict(),
+                "iteration": iteration
+            }, "checkpoint.pth")
 
             if accuracy >= target_accuracy:
                 print("Target reached!")
@@ -128,4 +136,8 @@ try:
 except KeyboardInterrupt:
     print("Training stopped")
 
-torch.save(model.state_dict(), "model.pth")
+torch.save({
+    "model": model.state_dict(),
+    "optimizer": optimizer.state_dict(),
+    "iteration": iteration
+}, "checkpoint.pth")
