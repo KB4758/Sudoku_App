@@ -1,38 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<view xmlns:android="http://schemas.android.com/apk/res/android"
+    class="com.example.sudoku.MainActivity$ReferenceLayout"
     android:id="@+id/main"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#FFFFFF"
-    android:fitsSystemWindows="true"
-    android:padding="12dp">
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#191B1D" android:hapticFeedbackEnabled="false" android:soundEffectsEnabled="false">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Sudoku"
-        android:textColor="#222222"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:layout_marginBottom="24dp"/>
+    <FrameLayout android:id="@+id/header" android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <ImageButton android:id="@+id/backButton" android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_gravity="start|center_vertical" android:contentDescription="Back to editor"
+            android:background="@null" android:src="@drawable/ic_back"
+            android:scaleType="center" android:hapticFeedbackEnabled="false" android:soundEffectsEnabled="false" android:visibility="gone" />
+        <TextView android:id="@+id/timerText" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:text="0S" android:textColor="#E0E2E4" android:textSize="14sp"
+            android:visibility="gone" />
+        <TextView android:id="@+id/puzzleStatus" android:layout_width="wrap_content" android:layout_height="32dp"
+            android:layout_gravity="end|center_vertical" android:gravity="center" android:paddingStart="12dp"
+            android:paddingEnd="12dp" android:text="Checking…" android:textColor="#D0D3D6" android:textSize="13sp"
+            android:accessibilityLiveRegion="polite" />
+        <Button android:id="@+id/primaryAction" android:layout_width="96dp" android:layout_height="42dp"
+            android:layout_gravity="start|center_vertical" android:text="Create" android:hapticFeedbackEnabled="false" android:soundEffectsEnabled="false" />
+    </FrameLayout>
 
-    <GridLayout
-        android:id="@+id/sudokuBoard"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:rowCount="9"
-        android:columnCount="9"
-        android:background="#444444"
-        android:padding="2dp"/>
+    <FrameLayout android:id="@+id/sudokuBoard" android:layout_width="match_parent" android:layout_height="wrap_content" />
 
-    <LinearLayout
-        android:id="@+id/numberPad"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="20dp"/>
+    <LinearLayout android:id="@+id/numberPad" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical" />
 
-</LinearLayout>
+    <LinearLayout android:id="@+id/toolBar" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:orientation="horizontal">
+        <ImageButton android:id="@+id/colorButton" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="match_parent" android:src="@drawable/ic_palette" android:scaleType="center"
+            android:background="@null" android:contentDescription="Colors" android:hapticFeedbackEnabled="false" android:soundEffectsEnabled="false" />
+        <ImageButton android:id="@+id/notesButton" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="match_parent" android:src="@drawable/ic_notes" android:scaleType="center"
+            android:background="@null" android:contentDescription="Notes" android:hapticFeedbackEnabled="false" android:soundEffectsEnabled="false" />
+        <ImageButton android:id="@+id/undoButton" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="match_parent" android:src="@drawable/ic_undo" android:scaleType="center"
+            android:background="@null" android:contentDescription="Undo" android:hapticFeedbackEnabled="false" android:soundEffectsEnabled="false" />
+    </LinearLayout>
+</view>
